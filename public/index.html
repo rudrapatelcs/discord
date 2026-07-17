@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lightcord</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">L</div>
+          <div>
+            <h1>Lightcord</h1>
+            <p>small VPS chat</p>
+          </div>
+        </div>
+
+        <label class="name-label" for="displayName">Display name</label>
+        <div class="name-row">
+          <input id="displayName" maxlength="28" autocomplete="nickname" />
+          <button id="saveName" title="Save display name">Save</button>
+        </div>
+
+        <section>
+          <h2>Text channels</h2>
+          <div id="textChannels" class="channel-list"></div>
+        </section>
+
+        <section>
+          <h2>Voice channels</h2>
+          <div id="voiceChannels" class="channel-list"></div>
+        </section>
+      </aside>
+
+      <main class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <span id="connectionDot" class="dot"></span>
+            <strong id="currentChannel"># general</strong>
+          </div>
+          <span id="statusText">Connecting…</span>
+        </header>
+
+        <section id="messages" class="messages" aria-live="polite"></section>
+
+        <form id="chatForm" class="composer">
+          <input id="messageInput" maxlength="2000" autocomplete="off" placeholder="Message #general" />
+          <button type="submit">Send</button>
+        </form>
+      </main>
+
+      <aside class="members-panel">
+        <section class="voice-card">
+          <div class="voice-title">
+            <div>
+              <h2 id="voiceTitle">Voice disconnected</h2>
+              <p id="voiceSubtitle">Join a voice channel to talk.</p>
+            </div>
+            <button id="leaveVoice" class="danger" disabled>Leave</button>
+          </div>
+          <div id="voicePeers" class="voice-peers"></div>
+          <div id="remoteAudio" class="remote-audio"></div>
+        </section>
+
+        <section>
+          <h2>Online</h2>
+          <div id="members" class="members"></div>
+        </section>
+      </aside>
+    </div>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
